@@ -19,6 +19,7 @@ import org.jsoup.nodes.Element
 import java.net.CookieManager
 import java.net.CookiePolicy
 import java.net.URL
+import java.net.URI
 import java.util.concurrent.TimeUnit
 
 data class SpgatmPageInfo(
@@ -128,6 +129,22 @@ class SpgatmClient(
             .followRedirects(true)
             .followSslRedirects(true)
             .build()
+    }
+
+    // URL halaman yang dibuka dalam WebView selepas sesi login OkHttp berjaya.
+    fun portalPageUrl(pageName: String): String = when (pageName) {
+        "Slip Gaji" -> PAYSLIP_URL
+        "Borang EC" -> BORANG_EC_URL
+        else -> USER_INFO_URL
+    }
+
+    // Kongsi cookie sesi login sedia ada dengan WebView supaya pengguna
+    // tidak perlu login semula dan ASP.NET session kekal sama.
+    fun webViewCookies(pageUrl: String): List<String> {
+        val uri = URI(pageUrl)
+        return cookieManager.cookieStore.get(uri).map { cookie ->
+            "${cookie.name}=${cookie.value}"
+        }
     }
 
     // ---------------------------------------------------------
