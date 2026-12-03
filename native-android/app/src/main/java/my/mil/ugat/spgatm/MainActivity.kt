@@ -24,6 +24,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.viewinterop.AndroidView
 
@@ -160,7 +161,7 @@ private fun SpgatmPortal() {
             Surface(
                 modifier = Modifier.align(Alignment.BottomCenter),
                 color = Color(0xFFFFF3E0),
-                shadowElevation = androidx.compose.ui.unit.dp(8)
+                shadowElevation = 8.dp
             ) {
                 androidx.compose.foundation.layout.Column(
                     modifier = Modifier.fillMaxSize(fraction = 0.22f),
