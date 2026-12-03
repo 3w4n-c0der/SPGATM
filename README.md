@@ -55,6 +55,10 @@ npm run build
 5. Jangan hardcode data contoh daripada HTML portal.
 6. Sahkan logo, pautan bantuan, dasar privasi dan keperluan accessibility dengan pemilik sistem.
 
+## Identiti visual
+
+UI menggunakan gaya Military Premium, tema hijau tentera + emas dan navigasi bawah (Utama, Perkhidmatan, Akaun). Logo ATM dirujuk daripada aset portal rasmi `https://spgatm.ugat.mil.my/Public/images/Logo-ATM.png`; ketersediaan aset dan kebenaran penggunaan perlu disahkan sebelum penerbitan.
+
 ## Status
 
 Draf awal: scaffold React + Capacitor dan dokumen skop tersedia. Integrasi portal, ujian Android sebenar, pengendalian PDF, semakan keselamatan dan kelulusan pemilik sistem masih diperlukan.
