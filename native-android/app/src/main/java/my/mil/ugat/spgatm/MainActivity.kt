@@ -272,7 +272,7 @@ private fun PortalScreen(title: String, modifier: Modifier = Modifier, onClose: 
     var webView by remember { mutableStateOf<WebView?>(null) }
     var canGoBack by remember { mutableStateOf(false) }
     var loading by remember { mutableStateOf(true) }
-    var error by remember { mutableStateOf<String?>(null) }
+    var pageError by remember { mutableStateOf<String?>(null) }
 
     BackHandler(enabled = canGoBack || true) {
         if (webView?.canGoBack() == true) webView?.goBack() else onClose()
@@ -287,7 +287,7 @@ private fun PortalScreen(title: String, modifier: Modifier = Modifier, onClose: 
             Text(title, color = Color.White, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
             if (loading) CircularProgressIndicator(color = Gold, modifier = Modifier.size(19.dp), strokeWidth = 2.dp)
         }
-        error?.let {
+        pageError?.let {
             Text(it, color = Color(0xFF9B3434), fontSize = 12.sp, modifier = Modifier.padding(12.dp))
         }
         AndroidView(
@@ -307,7 +307,7 @@ private fun PortalScreen(title: String, modifier: Modifier = Modifier, onClose: 
                     webViewClient = object : WebViewClient() {
                         override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
                             loading = true
-                            error = null
+                            pageError = null
                             canGoBack = view?.canGoBack() == true
                         }
                         override fun onPageFinished(view: WebView?, url: String?) {
@@ -317,7 +317,7 @@ private fun PortalScreen(title: String, modifier: Modifier = Modifier, onClose: 
                         override fun onReceivedError(view: WebView?, request: WebResourceRequest?, err: WebResourceError?) {
                             if (request?.isForMainFrame == true) {
                                 loading = false
-                                error = "Halaman portal tidak dapat dimuat. Semak sambungan internet dan cuba lagi."
+                                pageError = "Halaman portal tidak dapat dimuat. Semak sambungan internet dan cuba lagi."
                             }
                         }
                         override fun onReceivedSslError(view: WebView?, handler: SslErrorHandler?, error: android.net.http.SslError?) {
