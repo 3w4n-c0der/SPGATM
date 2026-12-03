@@ -320,10 +320,10 @@ private fun PortalScreen(title: String, modifier: Modifier = Modifier, onClose: 
                                 pageError = "Halaman portal tidak dapat dimuat. Semak sambungan internet dan cuba lagi."
                             }
                         }
-                        override fun onReceivedSslError(view: WebView?, handler: SslErrorHandler?, error: android.net.http.SslError?) {
+                        override fun onReceivedSslError(view: WebView?, handler: SslErrorHandler?, sslError: android.net.http.SslError?) {
                             handler?.cancel()
                             loading = false
-                            this@apply.let { error = "Sambungan selamat gagal disahkan. Akses telah dihentikan." }
+                            pageError = "Sambungan selamat gagal disahkan. Akses telah dihentikan."
                         }
                         override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
                             val uri: Uri = request?.url ?: return true
