@@ -19,12 +19,6 @@ import org.jsoup.nodes.Element
 import java.net.CookieManager
 import java.net.CookiePolicy
 import java.net.URL
-import java.security.KeyStore
-import java.security.cert.CertificateFactory
-import java.security.cert.X509Certificate
-import javax.net.ssl.SSLContext
-import javax.net.ssl.TrustManagerFactory
-import javax.net.ssl.X509TrustManager
 import java.util.concurrent.TimeUnit
 
 data class SpgatmPageInfo(
@@ -122,78 +116,11 @@ class SpgatmClient(
         createHttpClient()
     }
 
+    // Use Android's built-in system certificate store.
+    // This avoids depending on bundled certificate resources that may be absent
+    // or become outdated, and keeps normal HTTPS validation enabled.
     private fun createHttpClient(): OkHttpClient {
-
-        val trustManagerFactory =
-            TrustManagerFactory.getInstance(
-                TrustManagerFactory.getDefaultAlgorithm()
-            )
-
-        trustManagerFactory.init(null as KeyStore?)
-
-        val systemTrustManager =
-            trustManagerFactory.trustManagers
-                .filterIsInstance<X509TrustManager>()
-                .first()
-
-        val certificateFactory =
-            CertificateFactory.getInstance("X.509")
-
-        val keyStore = KeyStore.getInstance(
-            KeyStore.getDefaultType()
-        )
-
-        keyStore.load(null, null)
-
-        val certificateResources = listOf(
-            R.raw.sectigo_root_r46,
-            R.raw.sectigo_intermediate_r36
-        )
-
-        certificateResources.forEachIndexed { index, resourceId ->
-
-            context.resources.openRawResource(resourceId).use {
-                val certificate =
-                    certificateFactory.generateCertificate(it)
-
-                keyStore.setCertificateEntry(
-                    "sectigo_$index",
-                    certificate
-                )
-            }
-        }
-
-        val customTrustManagerFactory =
-            TrustManagerFactory.getInstance(
-                TrustManagerFactory.getDefaultAlgorithm()
-            )
-
-        customTrustManagerFactory.init(keyStore)
-
-        val customTrustManager =
-            customTrustManagerFactory.trustManagers
-                .filterIsInstance<X509TrustManager>()
-                .first()
-
-        val combinedTrustManager =
-            CombinedTrustManager(
-                systemTrustManager,
-                customTrustManager
-            )
-
-        val sslContext = SSLContext.getInstance("TLS")
-
-        sslContext.init(
-            null,
-            arrayOf(combinedTrustManager),
-            null
-        )
-
         return OkHttpClient.Builder()
-            .sslSocketFactory(
-                sslContext.socketFactory,
-                combinedTrustManager
-            )
             .cookieJar(cookieJar)
             .connectTimeout(30, TimeUnit.SECONDS)
             .readTimeout(30, TimeUnit.SECONDS)
@@ -201,48 +128,6 @@ class SpgatmClient(
             .followRedirects(true)
             .followSslRedirects(true)
             .build()
-    }
-
-    private class CombinedTrustManager(
-        private val systemTrustManager: X509TrustManager,
-        private val customTrustManager: X509TrustManager
-    ) : X509TrustManager {
-
-        override fun getAcceptedIssuers(): Array<X509Certificate> {
-            return (
-                    systemTrustManager.acceptedIssuers +
-                            customTrustManager.acceptedIssuers
-                    ).distinctBy {
-                    it.subjectX500Principal.name
-                }.toTypedArray()
-        }
-
-        override fun checkClientTrusted(
-            chain: Array<X509Certificate>,
-            authType: String
-        ) {
-            systemTrustManager.checkClientTrusted(
-                chain,
-                authType
-            )
-        }
-
-        override fun checkServerTrusted(
-            chain: Array<X509Certificate>,
-            authType: String
-        ) {
-            try {
-                systemTrustManager.checkServerTrusted(
-                    chain,
-                    authType
-                )
-            } catch (systemException: Exception) {
-                customTrustManager.checkServerTrusted(
-                    chain,
-                    authType
-                )
-            }
-        }
     }
 
     // ---------------------------------------------------------
