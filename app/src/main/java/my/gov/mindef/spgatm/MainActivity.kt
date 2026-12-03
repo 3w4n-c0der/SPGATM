@@ -36,6 +36,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import kotlinx.coroutines.launch
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import android.webkit.WebResourceRequest
+import android.webkit.CookieManager as AndroidCookieManager
+import androidx.compose.ui.viewinterop.AndroidView
 
 private val NavyBlue = Color(0xFF102A43)
 private val ChampagneGold = Color(0xFFC6A15B)
@@ -255,18 +260,34 @@ fun SPGATMApp() {
 
                 } else {
 
-                    PortalPageScreen(
-                        pageName = activePortalPage,
-                        pageInfo = portalPageInfo!!,
-                        statusMessage = portalStatus,
-                        isSubmitting = isSubmitting,
-
-                        onBack = {
-                            portalPageInfo = null
-                            activePortalPage = "Utama"
-                            portalStatus = ""
-                        }
-                    )
+                    if (
+                        activePortalPage == "Slip Gaji" ||
+                        activePortalPage == "Borang EC"
+                    ) {
+                        val targetUrl = client.portalPageUrl(activePortalPage)
+                        PortalWebViewScreen(
+                            pageName = activePortalPage,
+                            pageUrl = targetUrl,
+                            sessionCookies = client.webViewCookies(targetUrl),
+                            onBack = {
+                                portalPageInfo = null
+                                activePortalPage = "Utama"
+                                portalStatus = ""
+                            }
+                        )
+                    } else {
+                        PortalPageScreen(
+                            pageName = activePortalPage,
+                            pageInfo = portalPageInfo!!,
+                            statusMessage = portalStatus,
+                            isSubmitting = isSubmitting,
+                            onBack = {
+                                portalPageInfo = null
+                                activePortalPage = "Utama"
+                                portalStatus = ""
+                            }
+                        )
+                    }
                 }
 
             } else {
@@ -1074,6 +1095,78 @@ private fun DashboardMenuCard(
                 fontWeight = FontWeight.Bold
             )
         }
+    }
+}
+
+// ---------------------------------------------------------
+// PORTAL WEB VIEW - render halaman asal SPGATM tanpa pecahkan HTML
+// ---------------------------------------------------------
+
+@Composable
+private fun PortalWebViewScreen(
+    pageName: String,
+    pageUrl: String,
+    sessionCookies: List<String>,
+    onBack: () -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color.White)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(NavyBlue)
+                .padding(horizontal = 12.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            TextButton(onClick = onBack) {
+                Text("‹ Utama", color = ChampagneGold, fontWeight = FontWeight.Bold)
+            }
+            Text(
+                text = pageName,
+                color = Color.White,
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Bold
+            )
+        }
+
+        AndroidView(
+            modifier = Modifier.fillMaxSize(),
+            factory = { context ->
+                WebView(context).apply {
+                    settings.javaScriptEnabled = true
+                    settings.domStorageEnabled = true
+                    settings.loadWithOverviewMode = true
+                    settings.useWideViewPort = true
+                    settings.builtInZoomControls = true
+                    settings.displayZoomControls = false
+                    settings.javaScriptCanOpenWindowsAutomatically = false
+                    settings.allowFileAccess = false
+                    settings.allowContentAccess = false
+                    webViewClient = WebViewClient()
+                    val manager = AndroidCookieManager.getInstance()
+                    manager.setAcceptCookie(true)
+                    if (sessionCookies.isEmpty()) {
+                        loadUrl(pageUrl)
+                    } else {
+                        val pending = java.util.concurrent.atomic.AtomicInteger(sessionCookies.size)
+                        sessionCookies.forEach { cookie ->
+                            manager.setCookie(pageUrl, "$cookie; Path=/; Secure") {
+                                if (pending.decrementAndGet() == 0) {
+                                    manager.flush()
+                                    post { loadUrl(pageUrl) }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            update = { view ->
+                if (view.url == null) view.loadUrl(pageUrl)
+            }
+        )
     }
 }
 
