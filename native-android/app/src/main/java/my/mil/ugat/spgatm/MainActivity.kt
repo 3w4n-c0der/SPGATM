@@ -162,17 +162,15 @@ private fun MilitaryShowcase() {
 private fun HomeScreen(modifier: Modifier = Modifier, onOpen: (String) -> Unit) {
     Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(18.dp)) {
         BrandHeader()
-        MilitaryShowcase()
         Spacer(Modifier.height(23.dp))
-        Text("PORTAL WARGA ATM", color = Gold, fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.5.sp)
-        Text("Urusan perkhidmatan", color = Ink, fontSize = 22.sp, fontWeight = FontWeight.Black)
+        Text("SISTEM PENGURUSAN GAJI ATM", color = Gold, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+        Text("Selamat datang ke SPGATM", color = Ink, fontSize = 23.sp, fontWeight = FontWeight.Bold)
+        Text("Akses perkhidmatan gaji melalui portal rasmi.", color = Muted, fontSize = 12.sp)
         Spacer(Modifier.height(13.dp))
         PortalActionCard("Log masuk SPGATM", "Akses sistem rasmi penyata gaji", "BUKA PORTAL") { onOpen("Portal Rasmi SPGATM") }
         Spacer(Modifier.height(11.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(11.dp)) {
-            MiniActionCard("Penyata Gaji", "Rekod bulanan", Modifier.weight(1f)) { onOpen("Penyata Gaji • Portal SPGATM") }
-            MiniActionCard("Borang EC", "Penyata tahunan", Modifier.weight(1f)) { onOpen("Borang EC • Portal SPGATM") }
-        }
+        Spacer(Modifier.height(17.dp))
+        Text("Selepas log masuk, pilih menu Penyata Gaji atau Borang EC di dalam portal. Aplikasi tidak membuka pautan dalaman yang belum disahkan.", color = Muted, fontSize = 12.sp, lineHeight = 18.sp)
         Spacer(Modifier.height(17.dp))
         Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Color(0xFFE8EDE7)).padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Default.Security, null, tint = Green)
@@ -215,15 +213,11 @@ private fun MiniActionCard(title: String, subtitle: String, modifier: Modifier =
 private fun ServicesScreen(modifier: Modifier = Modifier, onOpen: (String) -> Unit) {
     Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(18.dp)) {
         BrandHeader()
-        Text("KEMUDAHAN WARGA ATM", color = Gold, fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.5.sp)
-        Text("Perkhidmatan", color = Green, fontSize = 28.sp, fontWeight = FontWeight.Black)
-        Text("Pilih urusan untuk diteruskan melalui portal rasmi.", color = Muted, fontSize = 12.sp)
+        Text("PERKHIDMATAN", color = Gold, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+        Text("Perkhidmatan SPGATM", color = Green, fontSize = 25.sp, fontWeight = FontWeight.Bold)
+        Text("Penyata Gaji dan Borang EC boleh dicapai selepas log masuk ke portal rasmi.", color = Muted, fontSize = 12.sp, lineHeight = 18.sp)
         Spacer(Modifier.height(18.dp))
-        PortalActionCard("Penyata Gaji", "Semakan rekod gaji dan dokumen PDF", "TERUSKAN") { onOpen("Penyata Gaji • Portal SPGATM") }
-        Spacer(Modifier.height(11.dp))
-        PortalActionCard("Borang EC", "Penyata pendapatan tahunan dan PDF", "TERUSKAN") { onOpen("Borang EC • Portal SPGATM") }
-        Spacer(Modifier.height(11.dp))
-        PortalActionCard("Portal Rasmi", "Log masuk dan urus akaun SPGATM", "BUKA PORTAL") { onOpen("Portal Rasmi SPGATM") }
+        PortalActionCard("Buka portal SPGATM", "Log masuk untuk mengakses Penyata Gaji dan Borang EC", "BUKA PORTAL") { onOpen("Portal Rasmi SPGATM") }
         Spacer(Modifier.height(20.dp))
         Text("Pautan khusus Penyata Gaji dan Borang EC hanya boleh dipilih selepas log masuk. Aplikasi tidak mereka-reka pautan dalaman.", color = Muted, fontSize = 11.sp, lineHeight = 17.sp)
     }
@@ -238,7 +232,7 @@ private fun AccountScreen(modifier: Modifier = Modifier, onOpen: (String) -> Uni
         Spacer(Modifier.height(8.dp))
         Text("Urusan akaun dibuat melalui portal rasmi supaya pengesahan dan sesi pengguna kekal di sistem UGAT.", color = Muted, fontSize = 12.sp, lineHeight = 18.sp)
         Spacer(Modifier.height(20.dp))
-        PortalActionCard("Buka akaun SPGATM", "Log masuk, semak profil atau daftar keluar", "BUKA PORTAL") { onOpen("Portal Akaun SPGATM") }
+        PortalActionCard("Portal SPGATM", "Log masuk untuk mengurus akaun dan maklumat pengguna", "BUKA PORTAL") { onOpen("Portal Rasmi SPGATM") }
         Spacer(Modifier.height(15.dp))
         Text("PERLINDUNGAN DATA", color = Gold, fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.4.sp)
         Text("Aplikasi ini tidak menyimpan kata laluan, nombor kad pengenalan atau dokumen penyata gaji.", color = Muted, fontSize = 11.sp, lineHeight = 17.sp)
