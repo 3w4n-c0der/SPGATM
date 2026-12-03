@@ -153,72 +153,27 @@ fun SPGATMApp() {
                         statusMessage = portalStatus,
 
                         onOpenPayslip = {
-
                             if (!isSubmitting) {
-
                                 activePortalPage = "Slip Gaji"
-                                isSubmitting = true
-                                portalStatus =
-                                    "Sedang mendapatkan halaman Slip Gaji..."
-
-                                scope.launch {
-
-                                    try {
-
-                                        val result =
-                                            client.inspectPayslipPage()
-
-                                        portalPageInfo = result
-
-                                        portalStatus =
-                                            "Pemeriksaan halaman Slip Gaji selesai."
-
-                                    } catch (error: Exception) {
-
-                                        portalStatus =
-                                            "Gagal membuka Slip Gaji: " +
-                                                    "${error::class.simpleName} - ${error.message}"
-
-                                    } finally {
-
-                                        isSubmitting = false
-                                    }
-                                }
+                                portalStatus = ""
+                                // Paparkan halaman portal asal dalam WebView.
+                                // Data, jadual dan susun atur datang terus daripada web,
+                                // bukan dibina semula daripada teks/HTML yang diparse.
+                                portalPageInfo = SpgatmPortalPageInfo(
+                                    pageName = "Slip Gaji"
+                                )
                             }
                         },
 
                         onOpenBorangEC = {
-
                             if (!isSubmitting) {
-
                                 activePortalPage = "Borang EC"
-                                isSubmitting = true
-                                portalStatus =
-                                    "Sedang mendapatkan halaman Borang EC..."
-
-                                scope.launch {
-
-                                    try {
-
-                                        val result =
-                                            client.inspectBorangECPage()
-
-                                        portalPageInfo = result
-
-                                        portalStatus =
-                                            "Pemeriksaan halaman Borang EC selesai."
-
-                                    } catch (error: Exception) {
-
-                                        portalStatus =
-                                            "Gagal membuka Borang EC: " +
-                                                    "${error::class.simpleName} - ${error.message}"
-
-                                    } finally {
-
-                                        isSubmitting = false
-                                    }
-                                }
+                                portalStatus = ""
+                                // Paparkan halaman portal asal dalam WebView supaya
+                                // maklumat Borang EC kekal sama seperti versi web.
+                                portalPageInfo = SpgatmPortalPageInfo(
+                                    pageName = "Borang EC"
+                                )
                             }
                         },
 
