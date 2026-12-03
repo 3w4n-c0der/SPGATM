@@ -7,6 +7,12 @@ on:
     paths:
       - "native-android/**"
       - ".github/workflows/android-apk.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "native-android/**"
+      - ".github/workflows/android-apk.yml"
   workflow_dispatch:
 
 permissions:
