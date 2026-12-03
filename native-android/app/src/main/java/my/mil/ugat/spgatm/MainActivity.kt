@@ -274,7 +274,7 @@ private fun PortalScreen(title: String, modifier: Modifier = Modifier, onClose: 
     var loading by remember { mutableStateOf(true) }
     var pageError by remember { mutableStateOf<String?>(null) }
 
-    BackHandler(enabled = canGoBack || true) {
+    BackHandler(enabled = true) {
         if (webView?.canGoBack() == true) webView?.goBack() else onClose()
     }
 
