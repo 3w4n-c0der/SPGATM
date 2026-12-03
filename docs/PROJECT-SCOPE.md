@@ -149,3 +149,21 @@ Portal menggunakan ASP.NET Web Forms, termasuk hidden state seperti `__VIEWSTATE
 **Status:** Draf skop dan keperluan awal.
 
 **Belum siap:** Integrasi portal yang disahkan, ujian Android, ujian muat turun PDF, semakan keselamatan/privasi, kelulusan pemilik sistem dan binaan release.
+
+
+## 9. Identiti visual dan navigasi aplikasi
+
+Pilihan reka bentuk yang dipersetujui:
+- Gaya: **Military Premium**.
+- Tema: **Hijau tentera + emas**.
+- Navigasi: **Bottom navigation**.
+- Penggunaan logo: logo ATM rasmi dirujuk daripada aset portal `https://spgatm.ugat.mil.my/Public/images/Logo-ATM.png` yang disenaraikan dalam HTML portal yang dikongsi. Paparan menyediakan fallback ringkas jika aset tidak dapat dimuatkan.
+
+Prinsip UI:
+- Reka bentuk mobile-first dengan kad perkhidmatan, ruang putih yang selesa dan tipografi jelas.
+- Warna hijau gelap untuk identiti utama, emas sebagai aksen dan latar neutral untuk kandungan.
+- Navigasi bawah untuk Utama, Perkhidmatan dan Akaun.
+- Tiada data pengguna atau butiran gaji contoh dipaparkan sebagai kandungan sebenar.
+- Aksi Penyata Gaji, Borang EC dan pengurusan akaun membuka portal rasmi; aliran mendalam dan perkongsian sesi masih perlu diuji.
+
+**Nota aset logo:** UI menggunakan URL aset logo rasmi daripada portal. Ketersediaan aset melalui rangkaian peranti dan kebenaran penggunaan identiti ATM perlu disahkan sebelum penerbitan produksi.
