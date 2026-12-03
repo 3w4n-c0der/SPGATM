@@ -1,15 +1,20 @@
 # SPGATM Android
 
-Aplikasi Android hibrid untuk akses mudah alih kepada Sistem Penyata Gaji Angkatan Tentera Malaysia (SPGATM).
+Aplikasi Android hibrid dengan UI bergaya native untuk akses mudah alih kepada Sistem Penyata Gaji Angkatan Tentera Malaysia (SPGATM).
+
+## Skop projek
+
+Rujuk [Dokumen Skop Projek](docs/PROJECT-SCOPE.md) untuk aliran pengguna, modul, prinsip keselamatan, fasa pembangunan dan perkara yang belum disahkan.
 
 ## Seni bina
 
 - **UI aplikasi:** React + Vite, reka bentuk mobile-first.
 - **Runtime Android:** Capacitor 7.
-- **Log masuk:** Dibuka melalui portal rasmi `https://spgatm.ugat.mil.my/` menggunakan paparan pelayar selamat Capacitor Browser.
-- **Kredensial:** Aplikasi tidak mengutip atau menyimpan nama pengguna/kata laluan. Pengesahan, sesi dan data kekal diurus oleh pelayan rasmi SPGATM.
+- **Portal rasmi:** `https://spgatm.ugat.mil.my/`.
+- **Pengesahan:** Kekal dikendalikan oleh portal rasmi; aplikasi tidak menyimpan kata laluan.
+- **Portal asal:** ASP.NET Web Forms dengan server-side state/postback. Jangan bina semula request berdasarkan HTML statik atau pintas pengesahan.
 
-Portal asal menggunakan ASP.NET Web Forms dan mekanisme postback/server-state. Oleh itu, borang log masuk asal tidak disalin atau digantikan dengan pengesahan buatan sendiri.
+Scaffold semasa menggunakan Capacitor Browser untuk membuka portal. Perkongsian sesi, navigasi dan muat turun PDF perlu diuji pada Android sebelum kaedah integrasi ini dianggap muktamad.
 
 ## Keperluan
 
@@ -41,14 +46,15 @@ Kemudian jalankan aplikasi pada emulator atau peranti melalui Android Studio.
 npm run build
 ```
 
-## Nota keselamatan dan penerbitan
+## Keselamatan dan penerbitan
 
-1. Pastikan organisasi mempunyai kebenaran untuk menerbitkan aplikasi yang menggunakan nama/identiti SPGATM dan mengakses portal rasmi.
-2. Semak polisi keselamatan ICT dan pengedaran aplikasi ATM/UGAT sebelum ujian pengguna atau penerbitan.
-3. Jangan tambah penyimpanan kata laluan, pemintasan pengesahan, atau scraping data portal.
-4. Untuk kegunaan produksi, sahkan logo rasmi, teks, pautan bantuan, dasar privasi dan keperluan aksesibiliti dengan pemilik sistem.
-5. Folder projek native `android/` dijana melalui `npm run android:add` dan tidak disimpan dalam repositori pada peringkat scaffold ini.
+1. Dapatkan kebenaran organisasi untuk menggunakan nama/identiti SPGATM dan mengakses portal rasmi.
+2. Patuhi dasar keselamatan ICT dan pengedaran aplikasi ATM/UGAT.
+3. Jangan simpan kata laluan, nombor pengenalan, nombor tentera, data gaji, bank atau cukai dalam aplikasi/log.
+4. Jangan pintas SSL atau menerima sijil yang tidak sah.
+5. Jangan hardcode data contoh daripada HTML portal.
+6. Sahkan logo, pautan bantuan, dasar privasi dan keperluan accessibility dengan pemilik sistem.
 
 ## Status
 
-Peringkat awal: rangka aplikasi, UI utama dan pautan selamat ke portal rasmi. Ujian build Android dan semakan pemilik sistem masih diperlukan.
+Draf awal: scaffold React + Capacitor dan dokumen skop tersedia. Integrasi portal, ujian Android sebenar, pengendalian PDF, semakan keselamatan dan kelulusan pemilik sistem masih diperlukan.
