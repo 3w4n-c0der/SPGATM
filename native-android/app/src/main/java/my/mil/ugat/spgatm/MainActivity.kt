@@ -112,12 +112,9 @@ private fun SpgatmApp() {
 @Composable
 private fun BrandHeader() {
     Row(Modifier.fillMaxWidth().padding(bottom = 18.dp), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(48.dp).clip(RoundedCornerShape(15.dp)).background(Brush.linearGradient(listOf(Gold, Color(0xFFE8D29A)))), contentAlignment = Alignment.Center) {
-            Icon(Icons.Default.Shield, "SPGATM", tint = DeepGreen, modifier = Modifier.size(29.dp))
-        }
-        Column(Modifier.padding(start = 12.dp)) {
-            Text("ANGKATAN TENTERA MALAYSIA", color = Muted, fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
-            Text("SPGATM", color = Green, fontSize = 21.sp, fontWeight = FontWeight.Black, letterSpacing = 1.7.sp)
+        Column {
+            Text("SISTEM PENGURUSAN GAJI", color = Muted, fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+            Text("SPGATM", color = Green, fontSize = 22.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp)
         }
         Spacer(Modifier.weight(1f))
         Text("RASMI", color = Gold, fontSize = 9.sp, fontWeight = FontWeight.ExtraBold,
